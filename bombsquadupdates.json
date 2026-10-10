@@ -1,0 +1,32 @@
+[
+    {
+        "UpdateStageName": "Modele des reglages (AMP_reglages.cfg)",
+        "UpdateSourcePlatform": "All",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://raw.githubusercontent.com/hydrocut/AMPTemplates-BombSquad/main/scripts/AMP_reglages.cfg",
+        "UpdateSourceArgs": "AMP_reglages.cfg",
+        "UpdateSourceTarget": "{{$FullBaseDir}}",
+        "UnzipUpdateSource": false,
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Script TeamKit (teamkit_bombsquad.py)",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "FetchURL",
+        "UpdateSourceData": "https://raw.githubusercontent.com/hydrocut/AMPTemplates-BombSquad/main/scripts/teamkit_bombsquad.py",
+        "UpdateSourceArgs": "teamkit_bombsquad.py",
+        "UpdateSourceTarget": "{{$FullBaseDir}}",
+        "UnzipUpdateSource": false,
+        "OverwriteExistingFiles": true,
+        "SkipOnFailure": false
+    },
+    {
+        "UpdateStageName": "Installation du serveur BombSquad (ballistica.net) et de son Python",
+        "UpdateSourcePlatform": "Linux",
+        "UpdateSource": "Executable",
+        "UpdateSourceData": "/usr/bin/python3",
+        "UpdateSourceArgs": "-u \"{{$FullBaseDir}}teamkit_bombsquad.py\" installer \"{{VersionServeur}}\"",
+        "SkipOnFailure": false
+    }
+]

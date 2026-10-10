@@ -1,0 +1,17 @@
+# Ce depot ne contient que le template : le serveur BombSquad et son Python
+# sont telecharges dans l'instance a chaque Update. Rien de ce qui suit ne doit y entrer.
+bombsquad/
+serveur/
+python/
+donnees/
+.bsac2
+.bsuuid
+reglages-amp.cfg
+config-teamkit.json
+installe.json
+perso.toml
+*.part
+__pycache__/
+
+# Notes internes de TeamKit (essais, etapes), pas dans le depot public
+FAISABILITE.md

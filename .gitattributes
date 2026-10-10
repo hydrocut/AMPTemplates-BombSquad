@@ -1,0 +1,5 @@
+# Les scripts sont lus par Python dans le conteneur Linux : toujours en LF.
+*.py text eol=lf
+*.cfg text eol=lf
+*.json text eol=lf
+*.kvp text eol=lf

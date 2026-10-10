@@ -1,0 +1,9 @@
+[
+    {
+        "Protocol": "UDP",
+        "Port": 43210,
+        "Ref": "GamePort",
+        "Name": "Port du jeu",
+        "Description": "Seul port a ouvrir, en UDP. 43210 est le port par defaut de BombSquad et le seul que l'onglet Nearby (reseau local) du jeu sait trouver ; la liste publique et l'onglet Manual marchent avec n'importe quel port."
+    }
+]
