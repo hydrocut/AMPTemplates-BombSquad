@@ -208,7 +208,7 @@ def construire_config(r, port, joueurs):
         try:
             adr = ipaddress.IPv4Address(ipv4)
         except ValueError:
-            raise Refus('adresse IPv4 publique « %s » invalide (exemple : 51.254.47.151).' % ipv4)
+            raise Refus('adresse IPv4 publique « %s » invalide (exemple : 203.0.113.10).' % ipv4)
         c['public_ipv4_address'] = str(adr)
     accueil = r.get('accueil', '').strip()
     return c, accueil, avert

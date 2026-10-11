@@ -258,9 +258,9 @@ n += 1
 if (cfg[0]['coop_level'], cfg[0]['coop_campaign']) != ('The Last Stand', 'Default') or 'session_max_players_override' in cfg[0] \
         or 'playlist_code' in cfg[0] or cfg[0]['max_party_size'] != 5:
     soucis.append('mode coopération mal traduit : %r' % (cfg,))
-cfg = construire(dict(defauts, ModeDeJeu='teams', CodePlaylist=' 12345 ', AdresseIPv4=' 51.254.47.151 ', ListePublique='False'))[0]
+cfg = construire(dict(defauts, ModeDeJeu='teams', CodePlaylist=' 12345 ', AdresseIPv4=' 203.0.113.10 ', ListePublique='False'))[0]
 n += 1
-if cfg.get('playlist_code') != 12345 or cfg.get('public_ipv4_address') != '51.254.47.151' or cfg['party_is_public'] is not False:
+if cfg.get('playlist_code') != 12345 or cfg.get('public_ipv4_address') != '203.0.113.10' or cfg['party_is_public'] is not False:
     soucis.append('playlist, IPv4 ou liste publique mal traduits : %r' % cfg)
 REFUS = [('ModeDeJeu', 'duel'), ('CodePlaylist', '12a'), ('Administrateurs', 'Kevin'), ('AdresseIPv4', '1.2.3'),
          ('AdresseIPv4', '2001:db8::1'), ('SerieEquipes', '0'), ('PointsPourGagner', '1000'), ('ListePublique', 'peut-être'),
