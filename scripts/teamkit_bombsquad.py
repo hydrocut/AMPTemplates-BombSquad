@@ -305,7 +305,7 @@ def installer(version):
         publies = {}
     if voulue == 'derniere':
         if not publies:
-            raise Refus('aucun paquet serveur Linux trouve sur %s : relance l\'Update plus tard, ou donne un numero de version.' % PAGE_TELECHARGEMENTS)
+            raise Refus('aucun paquet serveur Linux trouve sur %s : relance la mise a jour (Update) plus tard, ou donne un numero de version.' % PAGE_TELECHARGEMENTS)
         voulue = sorted(publies, key=cle_version)[-1]
     somme = publies.get(voulue)
     deja = lire_installe()
@@ -393,7 +393,7 @@ def installer_python(mineur):
     autonome = os.path.join(PYTHON_DIR, 'bin', 'python' + mineur)
     libs = os.path.join(PYTHON_DIR, 'lib')
     if mineur not in PYTHONS:
-        raise Refus('le paquet serveur demande Python %s, absent de Debian 13, et le template ne sait pas encore l\'installer : mettre le template a jour (PYTHONS dans teamkit_bombsquad.py).' % mineur)
+        raise Refus('le paquet serveur demande Python %s, absent du systeme, et le script ne sait pas encore l\'installer : mettre le script a jour (PYTHONS dans teamkit_bombsquad.py).' % mineur)
     url, somme = PYTHONS[mineur]
     marque = os.path.join(PYTHON_DIR, 'teamkit-source.txt')
     try:
@@ -594,7 +594,7 @@ def lancer(args):
     inst = lire_installe()
     python = inst.get('python', '')
     if not os.path.isfile(os.path.join(SERVEUR, 'bombsquad_server')) or not os.path.isfile(python):
-        raise Refus('BombSquad n\'est pas installe : lance Update dans AMP.')
+        raise Refus('BombSquad n\'est pas installe : lance la mise a jour (Update) ou reinstalle le serveur depuis le panel.')
     libs = inst.get('libs', '')
     # Le gestionnaire du jeu doit tourner avec SON Python (3.14 pour la 1.8) : on se relance avec.
     if os.path.realpath(sys.executable) != os.path.realpath(python) and not os.environ.get('TK_BOMBSQUAD_RELANCE'):
@@ -608,7 +608,7 @@ def lancer(args):
     except ValueError:
         raise Refus('port ou nombre de joueurs illisible dans la ligne de commande : %r.' % args)
     if not os.path.isfile(REGLAGES):
-        raise Refus('reglages-amp.cfg absent : AMP l\'ecrit au demarrage a partir de AMP_reglages.cfg (lance Update).')
+        raise Refus('reglages-amp.cfg absent : le panel l\'ecrit au demarrage (lance la mise a jour, ou reinstalle le serveur).')
     config, accueil, avert = construire_config(lire_reglages(), port, joueurs)
     perso = lire_perso()
     if perso:
@@ -638,7 +638,7 @@ def lancer(args):
         def _handle_term_signal(self, sig, frame):
             if not self._tk_arret:
                 self._tk_arret = True
-                dire('TeamKit : arret demande par AMP, fermeture propre de la partie.')
+                dire('TeamKit : arret demande par le panel, fermeture propre de la partie.')
                 try:
                     self.shutdown(immediate=True)
                     fin = time.time() + 6
@@ -676,7 +676,7 @@ def main():
     except Refus as exc:
         dire('TeamKit : ERREUR, %s' % exc)
         if sys.argv[1] == 'lancer':
-            dire("TeamKit : corrige ce reglage dans l'onglet Configuration d'AMP (ou perso.toml), puis relance.")
+            dire("TeamKit : corrige ce reglage dans les reglages du serveur, dans le panel (ou dans perso.toml), puis relance.")
         return 1
     return 0
 
